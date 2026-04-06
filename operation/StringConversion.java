@@ -1,11 +1,15 @@
 package operation;
 
 public class StringConversion {
+
+    /*-------------------------------------------------*/
+    // base conversions
+    /*-------------------------------------------------*/
     public static String hexaToBinary(String data) {
         StringBuffer binary = new StringBuffer();
         for (char c : data.toCharArray()) {
             if (c == 'h') continue;
-            int no = Integer.parseInt(String.valueOf(c), 16);
+            int no = Character.digit(c, 16);
             String bin = Integer.toBinaryString(no);
             while (bin.length() < 4) {
                 bin = "0" + bin;
@@ -43,6 +47,34 @@ public class StringConversion {
             int decimal = Integer.parseInt(chunk, 2);
             hex.append(Integer.toHexString(decimal));
         }
+        if (hex.length() == 1) return "0" + hex.toString().toUpperCase() + "h";
         return hex.toString().toUpperCase() + "h";
+    }
+
+
+    /*-------------------------------------------------*/
+    // two compliment
+    /*-------------------------------------------------*/
+    public static String twosCompliment(String op) {
+        int len = op.length()-1;
+        StringBuffer comp = new StringBuffer();
+        while (len >= 0 && op.charAt(len) == '0') {
+            comp.insert(0, '0');
+            len--;
+        }
+        if (len >= 0) {
+            comp.insert(0, '1');
+            len--;
+        }
+        while (len >= 0) {
+            if (op.charAt(len) == '0') {
+                comp.insert(0, '1');
+            }
+            else {
+                comp.insert(0, '0');
+            }
+            len--;
+        }
+        return new String(comp);
     }
 }
